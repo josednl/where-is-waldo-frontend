@@ -13,10 +13,10 @@ const Navbar = () => {
         <NavLink to="/" className={linkClasses}>
           Home
         </NavLink>
-        <NavLink to="/levels" className={linkClasses}>
+        <NavLink to="/games" className={linkClasses}>
           Games
         </NavLink>
-        <NavLink to="/leaderboard" className={linkClasses}>
+        <NavLink to="/leaderboards" className={linkClasses}>
           Leaderboard
         </NavLink>
       </div>

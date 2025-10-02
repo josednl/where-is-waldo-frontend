@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Large City",
+    "imageSrc": "/public/games/City.jpg",
+    "difficulty": "Low"
+  },
+  {
+    "title": "The Convention",
+    "imageSrc": "/public/games/Convention.png",
+    "difficulty": "Medium"
+  }
+]

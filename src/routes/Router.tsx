@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "@/App.tsx";
 import ErrorPage from "components/error/ErrorPage";
 import Home from "pages/home/Home.tsx";
+import GameSelector from "pages/game-selector/GameSelector";
 
 const router = createBrowserRouter([
     {
@@ -12,6 +13,10 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: <Home />
+            },
+            {
+                path: "games",
+                element: <GameSelector />,
             }
         ]
     }
