@@ -5,6 +5,7 @@ import rawGames from '@/assets/data/games.json';
 type Difficulty = 'Low' | 'Medium' | 'High';
 type Game = {
     title: string;
+    slug: string;
     imageSrc: string;
     difficulty: Difficulty;
 }
@@ -45,6 +46,7 @@ const LevelSelect = () => {
                         <GameCard
                             key={index}
                             title={game.title}
+                            slug={game.slug}
                             imageSrc={game.imageSrc}
                             difficulty={game.difficulty}
                         />

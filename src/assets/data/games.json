@@ -1,12 +1,33 @@
 [
   {
     "title": "Large City",
-    "imageSrc": "/public/games/City.jpg",
-    "difficulty": "Low"
+    "slug": "large-city",
+    "imageSrc": "/games/City/City.jpg",
+    "difficulty": "Low",
+    "characters": [
+      {
+        "id": 1,
+        "name": "Agent",
+        "img":"/games/City/characters/Agent.jpg"
+      }
+    ]
   },
   {
     "title": "The Convention",
-    "imageSrc": "/public/games/Convention.png",
-    "difficulty": "Medium"
+    "slug": "the-convention",
+    "imageSrc": "/games/Convention/Convention.png",
+    "difficulty": "Medium",
+    "characters": [
+      {
+        "id": 1,
+        "name": "Mario and Perry",
+        "img": "/games/Convention/characters/Mario and Perry.png"
+      },
+      {
+        "id": 2,
+        "name": "Pacman",
+        "img": "/games/Convention/characters/Pacman.png"
+      }
+    ]
   }
 ]

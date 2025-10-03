@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 type LevelCardProps = {
     imageSrc: string;
     title: string;
+    slug: string;
     difficulty: string;
 };
 
@@ -17,11 +19,11 @@ const getDifficultyColor = (difficulty: string) => {
     }
 };
 
-const GameCard = ({ imageSrc, title, difficulty }: LevelCardProps) => {
+const GameCard = ({ imageSrc, title, slug, difficulty }: LevelCardProps) => {
     const difficultyClasses = getDifficultyColor(difficulty);
 
     return (
-        <div
+        <Link to={`/game/${slug}`}
             className={`
                 bg-white rounded-xl shadow-md overflow-hidden
                 transition-all duration-300 ease-in-out
@@ -56,7 +58,7 @@ const GameCard = ({ imageSrc, title, difficulty }: LevelCardProps) => {
                     {difficulty}
                 </span>
             </div>
-        </div>
+        </Link>
     );
 };
 
