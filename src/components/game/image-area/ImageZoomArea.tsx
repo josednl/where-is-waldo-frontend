@@ -1,14 +1,30 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
+import ContextMenu from "components/game/context-menu/ContextMenu";
+import { Character } from '@/types/Characters';
 
 type Props = {
   imageUrl: string;
+  characters: Character[];
 };
 
-const ImageZoomArea = ({ imageUrl }: Props) => {
+type CharacterWithFound = Character & { found: boolean };
+
+const ImageZoomArea = ({ imageUrl, characters }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [contextMenu, setContextMenu] = useState<{
+    visible: boolean;
+    x: number;
+    y: number;
+    imageX: number;
+    imageY: number;
+  } | null>(null);
+  const [charactersData, setCharactersData] = useState<CharacterWithFound[]>(
+    characters.map((char) => ({ ...char, found: false }))
+  );
+
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const lastOffset = useRef({ x: 0, y: 0 });
   const imgRef = useRef<HTMLImageElement>(null);
@@ -16,6 +32,13 @@ const ImageZoomArea = ({ imageUrl }: Props) => {
   const MIN_SCALE = 0.1;
   const MAX_SCALE = 3;
   const SCALE_STEP = 0.1;
+  useEffect(() => {
+    const allFound = charactersData.every((char) => char.found);
+    if (allFound) {
+      alert("You have found all the characters!");
+    }
+  }, [charactersData]);
+
 
   const centerImage = () => {
     const container = containerRef.current;
@@ -111,14 +134,74 @@ const ImageZoomArea = ({ imageUrl }: Props) => {
     const imageX = (clickX - offset.x) / scale;
     const imageY = (clickY - offset.y) / scale;
 
+    setContextMenu({
+      visible: true,
+      x: clickX,
+      y: clickY,
+      imageX,
+      imageY,
+    });
+
     console.log("Coordinates relative to the image:", {
       x: Math.round(imageX),
       y: Math.round(imageY),
     });
   };
 
+  const handleSelectCharacter = (selectedName: string) => {
+    if (!contextMenu) return;
+
+    const { imageX, imageY } = contextMenu;
+
+    const matchedCharacter = findCharacterAt(imageX, imageY);
+
+    if (matchedCharacter) {
+      if (matchedCharacter.name === selectedName) {
+        console.log(`Correct! You found ${selectedName}`);
+
+        setCharactersData((prev) =>
+          prev.map((char) =>
+            char.name === selectedName ? { ...char, found: true } : char
+          )
+        );
+      } else {
+        console.log(`Wrong! That's ${matchedCharacter.name}, not ${selectedName}`);
+      }
+    } else {
+      console.log(`No character at that location.`);
+    }
+
+    setContextMenu(null);
+  };
+
+  const handleClickOutside = () => {
+    if (contextMenu?.visible) {
+      setContextMenu(null);
+    }
+  };
+
+  const findCharacterAt = (x: number, y: number): Character | null => {
+    for (const character of charactersData) {
+      const area = character.area!;
+
+      const minX = Math.min(...area.map((p) => p.x));
+      const maxX = Math.max(...area.map((p) => p.x));
+      const minY = Math.min(...area.map((p) => p.y));
+      const maxY = Math.max(...area.map((p) => p.y));
+
+      const withinX = x >= minX && x <= maxX;
+      const withinY = y >= minY && y <= maxY;
+
+      if (withinX && withinY) {
+        return character;
+      }
+    }
+    return null;
+  };
+
+
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full" onClick={handleClickOutside}>
       <button
         onClick={centerImage}
         className="absolute top-2 right-2 z-10 px-3 py-2 bg-white border border-gray-300 rounded cursor-pointer shadow hover:bg-gray-100 transition"
@@ -150,6 +233,37 @@ const ImageZoomArea = ({ imageUrl }: Props) => {
           draggable={false}
         />
       </div>
+      {contextMenu?.visible && (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          options={charactersData.filter((char) => !char.found).map((char) => char)}
+          onSelect={handleSelectCharacter}
+        />
+      )}
+      {charactersData.map((char) => {
+        const [tl, tr, br, bl] = char.area!;
+        const x = Math.min(tl.x, tr.x, br.x, bl.x);
+        const y = Math.min(tl.y, tr.y, br.y, bl.y);
+        const width = Math.max(tl.x, tr.x, br.x, bl.x) - x;
+        const height = Math.max(tl.y, tr.y, br.y, bl.y) - y;
+
+        return (
+          <div
+            key={char.name}
+            className="absolute border-2"
+            style={{
+              borderColor: char.found ? "green" : "red",
+              opacity: 0.4,
+              pointerEvents: "none",
+              top: offset.y + y * scale,
+              left: offset.x + x * scale,
+              width: width * scale,
+              height: height * scale,
+            }}
+          />
+        );
+      })}
     </div>
   );
 };

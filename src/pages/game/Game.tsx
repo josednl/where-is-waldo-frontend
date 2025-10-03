@@ -60,7 +60,7 @@ const Game = () => {
     return (
         <div className="relative w-screen h-screen overflow-hidden">
             {selectedGame && (
-                <ImageZoomArea imageUrl={selectedGame.imageSrc} />
+                <ImageZoomArea imageUrl={selectedGame.imageSrc} characters={selectedGame.characters} />
             )}
             <GameHUD
                 characters={selectedGame?.characters}
