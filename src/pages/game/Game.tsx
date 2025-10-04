@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import StartScreen from "components/game/start/StartScreen";
 import ImageZoomArea from "components/game/image-area/ImageZoomArea";
 import GameHUD from "@/components/game/sidebar/GameHUD";
-import games from '@/assets/data/games.json';
+import games from 'assets/data/games.json';
 
 // type GameData = {
 //     name: string;
