@@ -34,6 +34,13 @@ const Game = () => {
     const timerRef = useRef<number | null>(null);
     const { slug } = useParams<{ slug: string }>();
     const selectedGame = games.find(j => j.slug === slug);
+    if (!selectedGame) {
+        return (
+            <div className="h-screen flex items-center justify-center text-xl text-red-500">
+                Error: Game "{slug}" not found.
+            </div>
+        );
+    }
 
     useEffect(() => {
         if (started) {
@@ -54,7 +61,7 @@ const Game = () => {
     };
 
     if (!started) {
-        return <StartScreen onStart={handleStart} title={selectedGame!.title} />;
+        return <StartScreen onStart={handleStart} title={selectedGame.title} />;
     }
 
     return (
