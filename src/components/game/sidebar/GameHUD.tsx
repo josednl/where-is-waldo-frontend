@@ -1,8 +1,8 @@
 import CharacterItem from 'components/game/sidebar/characterItem';
-import { Character } from '@/types/Characters';
+import { Characters } from '@/types/Characters';
 
 type Props = {
-  characters?: Character[];
+  characters?: Characters[];
   time: number;
   className?: string;
 };
@@ -23,7 +23,7 @@ const GameHUD = ({ characters, time, className = "" }: Props) => {
       <div>
         <h2 className="mb-4 text-lg font-semibold">Characters to look for:</h2>
         {characters?.map((char) => (
-          <CharacterItem key={char.id} character={char} />
+          <CharacterItem key={char.name} character={char} />
         ))}
       </div>
 

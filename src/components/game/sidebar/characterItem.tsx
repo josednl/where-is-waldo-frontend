@@ -1,7 +1,7 @@
-import { Character } from '@/types/Characters';
+import { Characters } from '@/types/Characters';
 
 type Props = {
-  character: Character;
+  character: Characters;
 }
 
 const CharacterItem = ({ character }: Props) => {

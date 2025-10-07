@@ -23,7 +23,8 @@
       "components/*": ["src/components/*"],
       "routes/*": ["src/routes/*"],
       "assets/*": ["src/assets/*"]
-    }
+    },
+    "types": ["vite/client"]
   },
   "include": ["src"]
 }

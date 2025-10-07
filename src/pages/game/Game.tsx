@@ -1,46 +1,15 @@
 import { useState, useEffect, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useLoaderData, useParams } from "react-router-dom";
 import StartScreen from "components/game/start/StartScreen";
 import ImageZoomArea from "components/game/image-area/ImageZoomArea";
 import GameHUD from "@/components/game/sidebar/GameHUD";
-import games from 'assets/data/games.json';
-
-// type GameData = {
-//     name: string;
-//     slug: string;
-//     filename: string;
-//     link: string;
-//     difficulty: string;
-//     data: {
-//         image: {
-//             width: number;
-//             height: number;
-//         };
-//         characters: {
-//             name: string;
-//             imageName: string;
-//             points: {
-//                 name: string;
-//                 x: number;
-//                 y: number;
-//             };
-//         };
-//     };
-// };
+import { GameData } from "@/types/GameData";
 
 const Game = () => {
+    const game = useLoaderData() as GameData;
     const [started, setStarted] = useState(false);
     const [time, setTime] = useState(0);
     const timerRef = useRef<number | null>(null);
-    const { slug } = useParams<{ slug: string }>();
-    const selectedGame = games.find(j => j.slug === slug);
-    if (!selectedGame) {
-        return (
-            <div className="h-screen flex items-center justify-center text-xl text-red-500">
-                Error: Game "{slug}" not found.
-            </div>
-        );
-    }
 
     useEffect(() => {
         if (started) {
@@ -61,16 +30,14 @@ const Game = () => {
     };
 
     if (!started) {
-        return <StartScreen onStart={handleStart} title={selectedGame.title} />;
+        return <StartScreen onStart={handleStart} title={game.name} />;
     }
 
     return (
         <div className="relative w-screen h-screen overflow-hidden">
-            {selectedGame && (
-                <ImageZoomArea imageUrl={selectedGame.imageSrc} characters={selectedGame.characters} />
-            )}
+            <ImageZoomArea imageUrl={game.imageUrl} characters={game.characters} />
             <GameHUD
-                characters={selectedGame?.characters}
+                characters={game.characters}
                 time={time}
                 className="fixed top-50 right-5 w-72 bg-white bg-opacity-80 shadow-lg rounded-lg p-5 z-50"
             />

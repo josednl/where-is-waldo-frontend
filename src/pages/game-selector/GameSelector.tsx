@@ -1,31 +1,11 @@
-import { UserCheck, Feather, Eye, Zap } from 'lucide-react';
+import { UserCheck } from 'lucide-react';
 import GameCard from 'components/game-card/GameCard';
-import rawGames from '@/assets/data/games.json';
-
-type Difficulty = 'Low' | 'Medium' | 'High';
-type Game = {
-    title: string;
-    slug: string;
-    imageSrc: string;
-    difficulty: Difficulty;
-}
-
-const games: Game[] = rawGames.map((game) => ({
-    ...game,
-    difficulty: game.difficulty as Difficulty,
-}));
-
-const difficultyOrder: Record<Difficulty, number> = {
-    Low: 1,
-    Medium: 2,
-    High: 3,
-};
+import { GameData } from '@/types/GameData';
+import { useLoaderData } from 'react-router-dom';
 
 const LevelSelect = () => {
+    const games = useLoaderData() as GameData[];
 
-    const sortedGames = [...games].sort(
-        (a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]
-    );
     return (
         <div className="flex items-center justify-center p-4 sm:p-8">
 
@@ -42,12 +22,12 @@ const LevelSelect = () => {
                 </header>
 
                 <div className="grid md:grid-cols-3 gap-8">
-                    {sortedGames.map((game, index) => (
+                    {games.map((game) => (
                         <GameCard
-                            key={index}
-                            title={game.title}
+                            key={game.id}
                             slug={game.slug}
-                            imageSrc={game.imageSrc}
+                            title={game.name}
+                            imageSrc={game.imageUrl}
                             difficulty={game.difficulty}
                         />
                     ))}

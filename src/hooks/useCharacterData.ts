@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useState } from "react";
-import { Character } from "@/types/Characters";
+import { Characters } from "@/types/Characters";
 
-type CharacterWithFound = Character & { found: boolean };
+type CharacterWithFound = Characters & { found: boolean };
 
 export const useCharacterData = (
-  characters: Character[],
+  characters: Characters[],
   scale: number,
   offset: { x: number; y: number }
 ) => {
@@ -21,7 +21,7 @@ export const useCharacterData = (
   }, []);
 
   const findCharacterAt = useCallback(
-    (x: number, y: number): Character | null => {
+    (x: number, y: number): Characters | null => {
       for (const character of charactersData) {
         const area = character.area;
         if (!area) continue;

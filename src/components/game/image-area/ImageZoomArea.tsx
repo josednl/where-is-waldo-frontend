@@ -3,12 +3,12 @@ import ZoomableImage from "components/game/image-area/ZoomableImage";
 import CharacterAreas from "components/game/image-area/CharacterAreas";
 import { useCharacterData } from "@/hooks/useCharacterData";
 import ContextMenu from "components/game/context-menu/ContextMenu";
-import { Character } from "@/types/Characters";
+import { Characters } from "@/types/Characters";
 import { useZoomPan } from "@/hooks/useZoomPan";
 
 type Props = {
   imageUrl: string;
-  characters: Character[];
+  characters: Characters[];
 };
 
 const ImageZoomArea = ({ imageUrl, characters }: Props) => {
