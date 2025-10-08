@@ -47,6 +47,11 @@ const ZoomableImage = ({
         transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
         transformOrigin: "top left",
         transition: "transform 0.05s linear",
+        width: "auto",
+        height: "auto",
+        maxHeight: "none",
+        maxWidth: "none",
+        display: "block"
       }}
       draggable={false}
       onError={() => console.error("Image failed to load")}

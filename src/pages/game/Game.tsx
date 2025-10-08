@@ -35,7 +35,7 @@ const Game = () => {
 
     return (
         <div className="relative w-screen h-screen overflow-hidden">
-            <ImageZoomArea imageUrl={game.imageUrl} characters={game.characters} />
+            <ImageZoomArea slug={game.slug} imageUrl={game.imageUrl} characters={game.characters} />
             <GameHUD
                 characters={game.characters}
                 time={time}

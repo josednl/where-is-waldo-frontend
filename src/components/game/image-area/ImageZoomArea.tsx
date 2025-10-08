@@ -5,13 +5,15 @@ import { useCharacterData } from "@/hooks/useCharacterData";
 import ContextMenu from "components/game/context-menu/ContextMenu";
 import { Characters } from "@/types/Characters";
 import { useZoomPan } from "@/hooks/useZoomPan";
+import axiosInstance from "@/services/axiosInstance";
 
 type Props = {
+  slug: string;
   imageUrl: string;
   characters: Characters[];
 };
 
-const ImageZoomArea = ({ imageUrl, characters }: Props) => {
+const ImageZoomArea = ({ slug, imageUrl, characters }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -73,20 +75,27 @@ const ImageZoomArea = ({ imageUrl, characters }: Props) => {
   );
 
   const handleSelectCharacter = useCallback(
-    (selectedName: string) => {
+    async (selectedName: string) => {
       if (!contextMenu) return;
       const { imageX, imageY } = contextMenu;
 
-      const matchedCharacter = findCharacterAt(imageX, imageY);
-      if (matchedCharacter) {
-        if (matchedCharacter.name === selectedName) {
+      try {
+        const res = await axiosInstance.post(`/games/${slug}/validate`, {
+          characterName: selectedName,
+          x: Math.round(imageX),
+          y: Math.round(imageY),
+        });
+
+        const { success, actualCharacter } = res.data;
+
+        if (success) {
           console.log(`Correct! You found ${selectedName}`);
           markCharacterFound(selectedName);
         } else {
-          console.log(`Wrong! That's ${matchedCharacter.name}, not ${selectedName}`);
+          console.log(`Wrong! That's ${actualCharacter}, not ${selectedName}`);
         }
-      } else {
-        console.log("No character at that location.");
+      } catch (error) {
+        console.error("Error validating character", error);
       }
 
       setContextMenu(null);
