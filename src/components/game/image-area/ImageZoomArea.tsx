@@ -11,9 +11,10 @@ type Props = {
   slug: string;
   imageUrl: string;
   characters: Characters[];
+  onAllFound?: () => void;
 };
 
-const ImageZoomArea = ({ slug, imageUrl, characters }: Props) => {
+const ImageZoomArea = ({ slug, imageUrl, characters, onAllFound }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -45,9 +46,9 @@ const ImageZoomArea = ({ slug, imageUrl, characters }: Props) => {
   useEffect(() => {
     const allFound = charactersData.every((char) => char.found);
     if (allFound) {
-      alert("You have found all the characters!");
+      onAllFound?.();
     }
-  }, [charactersData]);
+  }, [charactersData, onAllFound]);
 
   const handleContextMenu = useCallback(
     (e: React.MouseEvent) => {
