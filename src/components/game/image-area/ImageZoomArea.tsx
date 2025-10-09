@@ -75,13 +75,13 @@ const ImageZoomArea = ({ slug, imageUrl, characters }: Props) => {
   );
 
   const handleSelectCharacter = useCallback(
-    async (selectedName: string) => {
+    async (selectedCharacter: Characters) => {
       if (!contextMenu) return;
       const { imageX, imageY } = contextMenu;
 
       try {
         const res = await axiosInstance.post(`/games/${slug}/validate`, {
-          characterName: selectedName,
+          characterId: selectedCharacter.id,
           x: Math.round(imageX),
           y: Math.round(imageY),
         });
@@ -89,10 +89,10 @@ const ImageZoomArea = ({ slug, imageUrl, characters }: Props) => {
         const { success, actualCharacter } = res.data;
 
         if (success) {
-          console.log(`Correct! You found ${selectedName}`);
-          markCharacterFound(selectedName);
+          console.log(`Correct! You found ${selectedCharacter.name}`);
+          markCharacterFound(selectedCharacter.id);
         } else {
-          console.log(`Wrong! That's ${actualCharacter}, not ${selectedName}`);
+          console.log(`Wrong! That's ${actualCharacter}, not ${selectedCharacter.name}`);
         }
       } catch (error) {
         console.error("Error validating character", error);

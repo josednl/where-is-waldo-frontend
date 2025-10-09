@@ -1,7 +1,6 @@
-import React from "react";
-
 type CharacterAreaProps = {
   areas: {
+    id: string;
     name: string;
     top: number;
     left: number;
@@ -17,7 +16,7 @@ const CharacterAreas = ({ areas }: CharacterAreaProps) => {
     <>
       {areas.filter(area => area.found).map((area) => (
         <div
-          key={area.name}
+          key={area.id}
           className="absolute border-2"
           style={{
             borderColor: area.borderColor,

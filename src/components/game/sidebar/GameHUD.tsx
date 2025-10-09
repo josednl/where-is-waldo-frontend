@@ -23,7 +23,7 @@ const GameHUD = ({ characters, time, className = "" }: Props) => {
       <div>
         <h2 className="mb-4 text-lg font-semibold">Characters to look for:</h2>
         {characters?.map((char) => (
-          <CharacterItem key={char.name} character={char} />
+          <CharacterItem key={char.id} character={char} />
         ))}
       </div>
 

@@ -4,14 +4,14 @@ type Props = {
     x: number;
     y: number;
     options: Characters[];
-    onSelect: (option: string) => void;
+    onSelect: (option: Characters) => void;
 }
 
 const ContextMenu = ({ x, y, options, onSelect }: Props) => {
     return (
         <ul className="absolute z-20 bg-white border border-gray-300 rounded shadow-md" style={{ top: y, left: x}}>
             {options.map((opt) => (
-                <li key={opt.name} className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() => onSelect(opt.name)}>
+                <li key={opt.id} className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() => onSelect(opt)}>
                     {opt.name}
                 </li>
             ))}

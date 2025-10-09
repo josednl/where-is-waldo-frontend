@@ -12,10 +12,10 @@ export const useCharacterData = (
     characters.map((char) => ({ ...char, found: false }))
   );
 
-  const markCharacterFound = useCallback((name: string) => {
+  const markCharacterFound = useCallback((id: string) => {
     setCharactersData((prev) =>
       prev.map((char) =>
-        char.name === name ? { ...char, found: true } : char
+        char.id === id ? { ...char, found: true } : char
       )
     );
   }, []);

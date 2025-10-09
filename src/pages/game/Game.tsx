@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useLoaderData, useParams } from "react-router-dom";
+import { useLoaderData } from "react-router-dom";
 import StartScreen from "components/game/start/StartScreen";
 import ImageZoomArea from "components/game/image-area/ImageZoomArea";
 import GameHUD from "@/components/game/sidebar/GameHUD";
