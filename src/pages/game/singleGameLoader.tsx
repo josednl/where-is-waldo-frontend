@@ -1,5 +1,5 @@
-import type { LoaderFunctionArgs } from 'react-router-dom';
-import axiosInstance from '@/services/axiosInstance';
+import type { LoaderFunctionArgs } from "react-router-dom";
+import axiosInstance from "@/services/axiosInstance";
 
 export async function singleGameLoader({ params }: LoaderFunctionArgs) {
   const slug = params.slug;
@@ -12,8 +12,8 @@ export async function singleGameLoader({ params }: LoaderFunctionArgs) {
     return res.data;
   } catch (error: any) {
     if (error.response?.status === 404) {
-      throw new Response('Game not found', { status: 404 });
+      throw new Response("Game not found", { status: 404 });
     }
-    throw new Response('Error fetching game', { status: 500 });
+    throw new Response("Error fetching game", { status: 500 });
   }
 }

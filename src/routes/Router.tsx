@@ -10,32 +10,32 @@ import { singleGameLoader } from "pages/game/singleGameLoader";
 import { leaderboardsLoader } from "pages/leaderboards/leaderboardsLoader";
 
 const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <App />,
-        errorElement: <ErrorPage />,
-        children: [
-            {
-                index: true,
-                element: <Home />
-            },
-            {
-                path: "games",
-                element: <GameSelector />,
-                loader: gamesLoader
-            },
-            {
-                path: 'game/:slug',
-                element: <Game />,
-                loader: singleGameLoader
-            },
-            {
-                path: 'leaderboards',
-                element: <Leaderboard />,
-                loader: leaderboardsLoader
-            }
-        ]
-    }
+  {
+    path: "/",
+    element: <App />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "games",
+        element: <GameSelector />,
+        loader: gamesLoader,
+      },
+      {
+        path: "game/:slug",
+        element: <Game />,
+        loader: singleGameLoader,
+      },
+      {
+        path: "leaderboards",
+        element: <Leaderboard />,
+        loader: leaderboardsLoader,
+      },
+    ],
+  },
 ]);
 
 export default router;

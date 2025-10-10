@@ -6,17 +6,15 @@ type CharacterWithFound = Characters & { found: boolean };
 export const useCharacterData = (
   characters: Characters[],
   scale: number,
-  offset: { x: number; y: number }
+  offset: { x: number; y: number },
 ) => {
-  const [charactersData, setCharactersData] = useState<CharacterWithFound[]>(() =>
-    characters.map((char) => ({ ...char, found: false }))
+  const [charactersData, setCharactersData] = useState<CharacterWithFound[]>(
+    () => characters.map((char) => ({ ...char, found: false })),
   );
 
   const markCharacterFound = useCallback((id: string) => {
     setCharactersData((prev) =>
-      prev.map((char) =>
-        char.id === id ? { ...char, found: true } : char
-      )
+      prev.map((char) => (char.id === id ? { ...char, found: true } : char)),
     );
   }, []);
 
@@ -37,7 +35,7 @@ export const useCharacterData = (
       }
       return null;
     },
-    [charactersData]
+    [charactersData],
   );
 
   const characterAreas = useMemo(() => {

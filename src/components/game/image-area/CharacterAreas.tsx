@@ -1,34 +1,48 @@
+import { CheckCircle } from "lucide-react";
+
+type Area = {
+  id: string;
+  name: string;
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  borderColor: string;
+  found: boolean;
+};
+
 type CharacterAreaProps = {
-  areas: {
-    id: string;
-    name: string;
-    top: number;
-    left: number;
-    width: number;
-    height: number;
-    borderColor: string;
-    found: boolean;
-  }[];
+  areas: Area[];
 };
 
 const CharacterAreas = ({ areas }: CharacterAreaProps) => {
   return (
     <>
-      {areas.filter(area => area.found).map((area) => (
-        <div
-          key={area.id}
-          className="absolute border-2"
-          style={{
-            borderColor: area.borderColor,
-            opacity: 0.4,
-            pointerEvents: "none",
-            top: area.top,
-            left: area.left,
-            width: area.width,
-            height: area.height,
-          }}
-        />
-      ))}
+      {areas
+        .filter((area) => area.found)
+        .map((area) => (
+          <div
+            key={area.id}
+            role="presentation"
+            aria-hidden="true"
+            className="absolute pointer-events-none animate-marker"
+            style={{
+              top: area.top,
+              left: area.left,
+              width: area.width,
+              height: area.height,
+              border: `3px solid ${area.borderColor}`,
+              boxShadow: `0 0 0 4px ${area.borderColor}33`,
+              backgroundColor: `${area.borderColor}22`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              willChange: "transform, top, left",
+            }}
+          >
+            <CheckCircle className="w-6 h-6 text-green-500 drop-shadow-md" />
+          </div>
+        ))}
     </>
   );
 };

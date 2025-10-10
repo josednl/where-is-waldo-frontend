@@ -5,8 +5,10 @@ const Leaderboard = () => {
   const leaderboards = useLoaderData();
 
   return (
-    <div className="max-w-5xl mx-auto px-4">
-      <h1 className="text-3xl font-bold mt-6 mb-4">Leaderboards</h1>
+    <div className="max-w-5xl mx-auto px-4 py-8">
+      <h1 className="text-4xl font-extrabold mb-8 text-center text-gray-900 dark:text-gray-100">
+        Leaderboards
+      </h1>
       <BoardList data={leaderboards} />
     </div>
   );

@@ -1,8 +1,8 @@
-import { Characters } from '@/types/Characters';
+import { Characters } from "@/types/Characters";
 
 type Props = {
   character: Characters;
-}
+};
 
 const CharacterItem = ({ character }: Props) => {
   return (
@@ -15,6 +15,6 @@ const CharacterItem = ({ character }: Props) => {
       <span>{character.name}</span>
     </div>
   );
-}
+};
 
 export default CharacterItem;

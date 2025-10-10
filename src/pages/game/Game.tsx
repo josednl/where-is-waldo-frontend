@@ -2,76 +2,113 @@ import { useState, useEffect, useRef } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
 import StartScreen from "components/game/start/StartScreen";
 import ImageZoomArea from "components/game/image-area/ImageZoomArea";
-import GameHUD from "@/components/game/sidebar/GameHUD";
+import GameHUD from "components/game/sidebar/GameHUD";
+import WinScreen from "components/game/win/WinScreen";
 import { GameData } from "@/types/GameData";
-import WinScreen from "@/components/game/win/WinScreen";
+import { useZoomPan } from "@/hooks/useZoomPan";
+import { useCharacterData } from "@/hooks/useCharacterData";
 import axiosInstance from "@/services/axiosInstance";
 
 const Game = () => {
-    const game = useLoaderData() as GameData;
-    const [started, setStarted] = useState(false);
-    const [time, setTime] = useState(0);
-    const [gameWon, setGameWon] = useState(false);
-    const navigate = useNavigate();
-    const timerRef = useRef<number | null>(null);
+  const game = useLoaderData() as GameData;
+  const [started, setStarted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [gameWon, setGameWon] = useState(false);
+  const navigate = useNavigate();
+  const timerRef = useRef<number | null>(null);
 
-    useEffect(() => {
-        if (started) {
-            timerRef.current = setInterval(() => {
-                setTime((t) => t + 1);
-            }, 1000);
-        }
-        return () => {
-            if (timerRef.current !== null) {
-                clearInterval(timerRef.current);
-            }
-        };
-    }, [started]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
 
-    const handleStart = () => {
-        setStarted(true);
-        setTime(0);
-        setGameWon(false);
+  const {
+    scale,
+    offset,
+    centerImage,
+    handleWheel,
+    handleMouseDown,
+    handleMouseMove,
+    handleMouseUp,
+  } = useZoomPan(containerRef, imgRef);
+
+  const { charactersData, characterAreas, markCharacterFound } =
+    useCharacterData(game.characters, scale, offset);
+
+  useEffect(() => {
+    if (started) {
+      timerRef.current = window.setInterval(() => {
+        setTime((prev) => prev + 1);
+      }, 1000);
+    }
+    return () => {
+      if (timerRef.current !== null) {
+        clearInterval(timerRef.current);
+      }
     };
+  }, [started]);
 
-    const handleWin = () => {
-        setGameWon(true);
-        if (timerRef.current) {
-            clearInterval(timerRef.current);
-        }
+  const handleStart = () => {
+    setStarted(true);
+    setTime(0);
+    setGameWon(false);
+  };
+
+  const handleWin = () => {
+    setGameWon(true);
+    if (timerRef.current !== null) {
+      clearInterval(timerRef.current);
     }
+  };
 
-    const handleSubmitScore = async (name: string) => {
-        try {
-            await axiosInstance.post(`/leaderboards/${game.slug}/score`, {
-                name,
-                time,
-            });
-            alert("Time saved successfully");
-            navigate('/games');
-        } catch (error) {
-            console.error("Error saving time", error);
-            alert("There was an error saving the time");
-        }
+  const handleSubmitScore = async (name: string) => {
+    try {
+      await axiosInstance.post(`/leaderboards/${game.slug}/score`, {
+        name,
+        time,
+      });
+      alert("Time saved successfully");
+      navigate("/leaderboards#" + game.slug);
+    } catch (error) {
+      console.error("Error saving time", error);
+      alert("There was an error saving the time");
     }
+  };
 
-    if (!started) {
-        return <StartScreen onStart={handleStart} title={game.name} />;
-    }
+  if (!started) {
+    return <StartScreen onStart={handleStart} title={game.name} />;
+  }
 
-    return (
-        <div className="relative w-screen h-screen overflow-hidden">
-            <ImageZoomArea slug={game.slug} imageUrl={game.imageUrl} characters={game.characters} onAllFound={handleWin} />
-            <GameHUD
-                characters={game.characters}
-                time={time}
-                className="fixed top-50 right-5 w-72 bg-white bg-opacity-80 shadow-lg rounded-lg p-5 z-50"
-            />
-            {gameWon && (
-                <WinScreen time={time} onSubmit={handleSubmitScore} />
-            )}
-        </div>
-    );
-}
+  return (
+    <div className="relative w-screen h-screen overflow-hidden">
+      <ImageZoomArea
+        slug={game.slug}
+        imageUrl={game.imageUrl}
+        charactersData={charactersData}
+        characterAreas={characterAreas}
+        markCharacterFound={markCharacterFound}
+        onAllFound={handleWin}
+        containerRef={containerRef}
+        imgRef={imgRef}
+        offset={offset}
+        scale={scale}
+        zoomPanHandlers={{
+          centerImage,
+          handleWheel,
+          handleMouseDown,
+          handleMouseMove,
+          handleMouseUp,
+        }}
+      />
+
+      <GameHUD
+        characters={charactersData}
+        time={time}
+        onCenterImage={centerImage}
+        className="fixed top-1/2 right-5 transform -translate-y-1/2 w-72 z-50"
+      />
+
+      {gameWon && <WinScreen time={time} onSubmit={handleSubmitScore} />}
+    </div>
+  );
+};
 
 export default Game;

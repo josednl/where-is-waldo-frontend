@@ -51,7 +51,7 @@ const ZoomableImage = ({
         height: "auto",
         maxHeight: "none",
         maxWidth: "none",
-        display: "block"
+        display: "block",
       }}
       draggable={false}
       onError={() => console.error("Image failed to load")}
