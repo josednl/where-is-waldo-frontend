@@ -1,7 +1,7 @@
-import { useGameHUD } from "@/hooks/useGameHUD";
-import CharacterItem from "components/game/sidebar/characterItem";
-import { Characters } from "@/types/Characters";
-import { Eye, EyeOff, Crosshair } from "lucide-react";
+import { useGameHUD } from '@/hooks/useGameHUD';
+import CharacterItem from 'components/game/sidebar/characterItem';
+import { Characters } from '@/types/Characters';
+import { Eye, EyeOff, Crosshair } from 'lucide-react';
 
 type CharacterFound = Characters & { found: boolean };
 
@@ -15,19 +15,13 @@ type Props = {
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60)
     .toString()
-    .padStart(2, "0");
-  const secs = (seconds % 60).toString().padStart(2, "0");
+    .padStart(2, '0');
+  const secs = (seconds % 60).toString().padStart(2, '0');
   return `${mins}:${secs}`;
 };
 
-const GameHUD = ({
-  characters = [],
-  time,
-  onCenterImage,
-  className = "",
-}: Props) => {
-  const { isVisible, toggleVisibility, foundCount, totalCount } =
-    useGameHUD(characters);
+const GameHUD = ({ characters = [], time, onCenterImage, className = '' }: Props) => {
+  const { isVisible, toggleVisibility, foundCount, totalCount } = useGameHUD(characters);
 
   if (!isVisible) {
     return (
@@ -81,13 +75,13 @@ const GameHUD = ({
         )}
         {characters
           .sort((a, b) => (a.found === b.found ? 0 : a.found ? 1 : -1))
-          .map((char) => (
+          .map(char => (
             <li
               key={char.id}
               className={`p-1 rounded transition-all duration-300 ${
                 char.found
-                  ? "opacity-60 bg-green-50 dark:bg-gray-700/50"
-                  : "hover:bg-gray-50 dark:hover:bg-gray-700"
+                  ? 'opacity-60 bg-green-50 dark:bg-gray-700/50'
+                  : 'hover:bg-gray-50 dark:hover:bg-gray-700'
               }`}
             >
               <CharacterItem character={char} />

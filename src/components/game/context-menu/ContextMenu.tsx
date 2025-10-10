@@ -1,4 +1,4 @@
-import { Characters } from "@/types/Characters";
+import { Characters } from '@/types/Characters';
 
 type Props = {
   x: number;
@@ -14,7 +14,7 @@ const ContextMenu = ({ x, y, options, onSelect }: Props) => {
       style={{ top: y, left: x }}
       role="menu"
     >
-      {options.map((opt) => (
+      {options.map(opt => (
         <li
           key={opt.id}
           role="menuitem"

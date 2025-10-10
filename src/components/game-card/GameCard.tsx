@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Feather, Zap, Flame } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { Feather, Zap, Flame } from 'lucide-react';
 
 type LevelCardProps = {
   imageSrc: string;
@@ -10,28 +10,28 @@ type LevelCardProps = {
 
 const getDifficultyColor = (difficulty: string) => {
   switch (difficulty.toLowerCase()) {
-    case "easy":
-      return "bg-green-600 text-white dark:bg-green-500";
-    case "medium":
-      return "bg-yellow-400 text-gray-900 dark:bg-yellow-500 dark:text-gray-900";
-    case "hard":
-      return "bg-red-600 text-white dark:bg-red-500";
+    case 'easy':
+      return 'bg-green-600 text-white dark:bg-green-500';
+    case 'medium':
+      return 'bg-yellow-400 text-gray-900 dark:bg-yellow-500 dark:text-gray-900';
+    case 'hard':
+      return 'bg-red-600 text-white dark:bg-red-500';
     default:
-      return "bg-gray-500 text-white dark:bg-gray-600";
+      return 'bg-gray-500 text-white dark:bg-gray-600';
   }
 };
 
 const getDifficultyIcon = (difficulty: string) => {
   switch (difficulty.toLowerCase()) {
-    case "easy":
+    case 'easy':
       return (
         <Feather className="inline mr-1 w-4 h-4 stroke-current text-white dark:text-green-200" />
       );
-    case "medium":
+    case 'medium':
       return (
         <Zap className="inline mr-1 w-4 h-4 stroke-current text-yellow-700 dark:text-yellow-300" />
       );
-    case "hard":
+    case 'hard':
       return (
         <Flame className="inline mr-1 w-4 h-4 stroke-current text-red-400 dark:text-red-300" />
       );

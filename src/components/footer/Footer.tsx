@@ -6,9 +6,7 @@ const Footer = () => {
     >
       <p className="text-sm">
         © {new Date().getFullYear()} | Where&apos;s Waldo Game <br />
-        <span className="text-xs text-gray-400 dark:text-gray-500">
-          A Photo Tagging App
-        </span>
+        <span className="text-xs text-gray-400 dark:text-gray-500">A Photo Tagging App</span>
       </p>
     </footer>
   );

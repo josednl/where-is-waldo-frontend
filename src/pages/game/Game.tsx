@@ -1,13 +1,15 @@
-import { useState, useEffect, useRef } from "react";
-import { useLoaderData, useNavigate } from "react-router-dom";
-import StartScreen from "components/game/start/StartScreen";
-import ImageZoomArea from "components/game/image-area/ImageZoomArea";
-import GameHUD from "components/game/sidebar/GameHUD";
-import WinScreen from "components/game/win/WinScreen";
-import { GameData } from "@/types/GameData";
-import { useZoomPan } from "@/hooks/useZoomPan";
-import { useCharacterData } from "@/hooks/useCharacterData";
-import axiosInstance from "@/services/axiosInstance";
+import { useState, useEffect, useRef } from 'react';
+import { useLoaderData, useNavigate } from 'react-router-dom';
+import StartScreen from 'components/game/start/StartScreen';
+import ImageZoomArea from 'components/game/image-area/ImageZoomArea';
+import GameHUD from 'components/game/sidebar/GameHUD';
+import WinScreen from 'components/game/win/WinScreen';
+import { GameData } from '@/types/GameData';
+import { useZoomPan } from '@/hooks/useZoomPan';
+import { useCharacterData } from '@/hooks/useCharacterData';
+import axiosInstance from '@/services/axiosInstance';
+import { toast } from 'react-toastify';
+import { showErrorToast } from '@/utils/showErrorToast';
 
 const Game = () => {
   const game = useLoaderData() as GameData;
@@ -30,13 +32,16 @@ const Game = () => {
     handleMouseUp,
   } = useZoomPan(containerRef, imgRef);
 
-  const { charactersData, characterAreas, markCharacterFound } =
-    useCharacterData(game.characters, scale, offset);
+  const { charactersData, characterAreas, markCharacterFound } = useCharacterData(
+    game.characters,
+    scale,
+    offset
+  );
 
   useEffect(() => {
     if (started) {
       timerRef.current = window.setInterval(() => {
-        setTime((prev) => prev + 1);
+        setTime(prev => prev + 1);
       }, 1000);
     }
     return () => {
@@ -65,11 +70,10 @@ const Game = () => {
         name,
         time,
       });
-      alert("Time saved successfully");
-      navigate("/leaderboards#" + game.slug);
+      toast.success('Time saved successfully');
+      navigate('/leaderboards');
     } catch (error) {
-      console.error("Error saving time", error);
-      alert("There was an error saving the time");
+      showErrorToast(error, 'Error saving time');
     }
   };
 

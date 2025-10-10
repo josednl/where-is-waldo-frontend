@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 type Props = {
   imageUrl: string;
@@ -45,16 +45,16 @@ const ZoomableImage = ({
       className="block pointer-events-none"
       style={{
         transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
-        transformOrigin: "top left",
-        transition: "transform 0.05s linear",
-        width: "auto",
-        height: "auto",
-        maxHeight: "none",
-        maxWidth: "none",
-        display: "block",
+        transformOrigin: 'top left',
+        transition: 'transform 0.05s linear',
+        width: 'auto',
+        height: 'auto',
+        maxHeight: 'none',
+        maxWidth: 'none',
+        display: 'block',
       }}
       draggable={false}
-      onError={() => console.error("Image failed to load")}
+      onError={() => console.error('Image failed to load')}
     />
   </div>
 );

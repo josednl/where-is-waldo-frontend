@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { CheckCircle, Trophy, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { CheckCircle, Trophy, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 type Props = {
   time: number;
@@ -10,17 +10,17 @@ type Props = {
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60)
     .toString()
-    .padStart(2, "0");
-  const secs = (seconds % 60).toString().padStart(2, "0");
+    .padStart(2, '0');
+  const secs = (seconds % 60).toString().padStart(2, '0');
   return `${mins}:${secs}`;
 };
 
 const WinScreen = ({ time, onSubmit }: Props) => {
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim() === "") return;
+    if (name.trim() === '') return;
     onSubmit(name.trim());
   };
 
@@ -46,7 +46,7 @@ const WinScreen = ({ time, onSubmit }: Props) => {
           <input
             type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={e => setName(e.target.value)}
             className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-800 dark:text-white mb-4"
             placeholder="Your name"
             required

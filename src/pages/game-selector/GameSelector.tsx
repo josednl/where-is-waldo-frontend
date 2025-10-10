@@ -1,7 +1,7 @@
-import { UserCheck } from "lucide-react";
-import GameCard from "components/game-card/GameCard";
-import { GameData } from "@/types/GameData";
-import { useLoaderData } from "react-router-dom";
+import { UserCheck } from 'lucide-react';
+import GameCard from 'components/game-card/GameCard';
+import { GameData } from '@/types/GameData';
+import { useLoaderData } from 'react-router-dom';
 
 const LevelSelect = () => {
   const games = useLoaderData() as GameData[];
@@ -15,8 +15,7 @@ const LevelSelect = () => {
             Select Your Level
           </h1>
           <p className="mt-3 text-lg max-w-xl mx-auto text-gray-600 dark:text-gray-400">
-            Choose a difficulty based on the number of targets and image
-            complexity.
+            Choose a difficulty based on the number of targets and image complexity.
           </p>
         </header>
 
@@ -24,7 +23,7 @@ const LevelSelect = () => {
           aria-label="Game level selection"
           className="grid gap-10 sm:grid-cols-2 md:grid-cols-3"
         >
-          {games.map((game) => (
+          {games.map(game => (
             <GameCard
               key={game.id}
               slug={game.slug}

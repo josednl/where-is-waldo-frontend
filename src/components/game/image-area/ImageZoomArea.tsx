@@ -1,10 +1,10 @@
-import React, { useState, useCallback, useEffect, RefObject } from "react";
-import ZoomableImage from "components/game/image-area/ZoomableImage";
-import CharacterAreas from "components/game/image-area/CharacterAreas";
-import ContextMenu from "components/game/context-menu/ContextMenu";
-import { Characters } from "@/types/Characters";
-import axiosInstance from "@/services/axiosInstance";
-import { AlertCircle } from "lucide-react";
+import React, { useState, useCallback, useEffect, RefObject } from 'react';
+import ZoomableImage from 'components/game/image-area/ZoomableImage';
+import CharacterAreas from 'components/game/image-area/CharacterAreas';
+import ContextMenu from 'components/game/context-menu/ContextMenu';
+import { Characters } from '@/types/Characters';
+import axiosInstance from '@/services/axiosInstance';
+import { AlertCircle } from 'lucide-react';
 
 type Props = {
   slug: string;
@@ -64,7 +64,7 @@ const ImageZoomArea = ({
   const longPressTimeout = React.useRef<number | null>(null);
 
   useEffect(() => {
-    const allFound = charactersData.every((char) => char.found);
+    const allFound = charactersData.every(char => char.found);
     if (allFound) {
       onAllFound?.();
     }
@@ -85,7 +85,7 @@ const ImageZoomArea = ({
         imageY: (clickY - offset.y) / scale,
       };
     },
-    [containerRef, offset, scale],
+    [containerRef, offset, scale]
   );
 
   const handleContextMenu = useCallback(
@@ -103,13 +103,13 @@ const ImageZoomArea = ({
       });
 
       if (import.meta.env.DEV) {
-        console.log("Coordinates relative to the image:", {
+        console.log('Coordinates relative to the image:', {
           x: Math.round(coords.imageX),
           y: Math.round(coords.imageY),
         });
       }
     },
-    [getImageCoordinates],
+    [getImageCoordinates]
   );
 
   const handleTouchStart = useCallback(
@@ -128,7 +128,7 @@ const ImageZoomArea = ({
         });
       }, LONG_PRESS_DURATION);
     },
-    [getImageCoordinates],
+    [getImageCoordinates]
   );
 
   const handleTouchEnd = useCallback(() => {
@@ -159,9 +159,7 @@ const ImageZoomArea = ({
           markCharacterFound(selectedCharacter.id);
         } else {
           if (import.meta.env.DEV) {
-            console.log(
-              `Wrong! That's ${actualCharacter}, not ${selectedCharacter.name}`,
-            );
+            console.log(`Wrong! That's ${actualCharacter}, not ${selectedCharacter.name}`);
           }
           setShowError({
             x: contextMenu.x,
@@ -173,12 +171,12 @@ const ImageZoomArea = ({
           }, 2000);
         }
       } catch (error) {
-        console.error("Error validating character", error);
+        console.error('Error validating character', error);
       }
 
       setContextMenu(null);
     },
-    [contextMenu, markCharacterFound, slug],
+    [contextMenu, markCharacterFound, slug]
   );
 
   const handleClickOutside = useCallback(() => {
@@ -214,7 +212,7 @@ const ImageZoomArea = ({
         <ContextMenu
           x={contextMenu.x}
           y={contextMenu.y}
-          options={charactersData.filter((char) => !char.found)}
+          options={charactersData.filter(char => !char.found)}
           onSelect={handleSelectCharacter}
         />
       )}
@@ -224,10 +222,7 @@ const ImageZoomArea = ({
           style={{ top: showError.y, left: showError.x }}
           role="alert"
         >
-          <AlertCircle
-            className="text-red-600 dark:text-red-400 w-6 h-6 mb-1"
-            aria-hidden="true"
-          />
+          <AlertCircle className="text-red-600 dark:text-red-400 w-6 h-6 mb-1" aria-hidden="true" />
           <span className="text-xs text-red-700 dark:text-red-300 font-semibold drop-shadow-sm">
             Invalid selection
           </span>

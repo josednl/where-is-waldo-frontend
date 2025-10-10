@@ -1,21 +1,19 @@
-import { useCallback, useMemo, useState } from "react";
-import { Characters } from "@/types/Characters";
+import { useCallback, useMemo, useState } from 'react';
+import { Characters } from '@/types/Characters';
 
 type CharacterWithFound = Characters & { found: boolean };
 
 export const useCharacterData = (
   characters: Characters[],
   scale: number,
-  offset: { x: number; y: number },
+  offset: { x: number; y: number }
 ) => {
-  const [charactersData, setCharactersData] = useState<CharacterWithFound[]>(
-    () => characters.map((char) => ({ ...char, found: false })),
+  const [charactersData, setCharactersData] = useState<CharacterWithFound[]>(() =>
+    characters.map(char => ({ ...char, found: false }))
   );
 
   const markCharacterFound = useCallback((id: string) => {
-    setCharactersData((prev) =>
-      prev.map((char) => (char.id === id ? { ...char, found: true } : char)),
-    );
+    setCharactersData(prev => prev.map(char => (char.id === id ? { ...char, found: true } : char)));
   }, []);
 
   const findCharacterAt = useCallback(
@@ -24,10 +22,10 @@ export const useCharacterData = (
         const area = character.area;
         if (!area) continue;
 
-        const minX = Math.min(...area.map((p) => p.x));
-        const maxX = Math.max(...area.map((p) => p.x));
-        const minY = Math.min(...area.map((p) => p.y));
-        const maxY = Math.max(...area.map((p) => p.y));
+        const minX = Math.min(...area.map(p => p.x));
+        const maxX = Math.max(...area.map(p => p.x));
+        const minY = Math.min(...area.map(p => p.y));
+        const maxY = Math.max(...area.map(p => p.y));
 
         if (x >= minX && x <= maxX && y >= minY && y <= maxY) {
           return character;
@@ -35,11 +33,11 @@ export const useCharacterData = (
       }
       return null;
     },
-    [charactersData],
+    [charactersData]
   );
 
   const characterAreas = useMemo(() => {
-    return charactersData.map((char) => {
+    return charactersData.map(char => {
       const [tl, tr, br, bl] = char.area!;
       const x = Math.min(tl.x, tr.x, br.x, bl.x);
       const y = Math.min(tl.y, tr.y, br.y, bl.y);
@@ -52,7 +50,7 @@ export const useCharacterData = (
         left: offset.x + x * scale,
         width: width * scale,
         height: height * scale,
-        borderColor: char.found ? "green" : "red",
+        borderColor: char.found ? 'green' : 'red',
       };
     });
   }, [charactersData, offset, scale]);

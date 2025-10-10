@@ -1,5 +1,5 @@
-import { useLoaderData } from "react-router-dom";
-import BoardList from "components/leaderboards/BoardList";
+import { useLoaderData } from 'react-router-dom';
+import BoardList from 'components/leaderboards/BoardList';
 
 const Leaderboard = () => {
   const leaderboards = useLoaderData();

@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 type LeaderboardEntry = {
   playerName: string;
@@ -21,22 +21,22 @@ type Props = {
 const formatTime = (ms: number): string => {
   const minutes = Math.floor(ms / 60);
   const remainingSeconds = ms % 60;
-  return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+  return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
 };
 
 const formatDate = (dateStr: string) => {
   const date = new Date(dateStr);
   return date.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   });
 };
 
 const BoardList = ({ data }: Props) => {
   return (
     <div className="w-full overflow-x-auto space-y-10">
-      {data.map((game) => (
+      {data.map(game => (
         <section
           key={game.gameId}
           id={game.gameSlug}
@@ -52,15 +52,14 @@ const BoardList = ({ data }: Props) => {
                 {game.gameName}
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Difficulty:{" "}
+                Difficulty:{' '}
                 <span className="font-semibold text-indigo-600 dark:text-indigo-400">
                   {game.difficulty}
                 </span>
               </p>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300 mt-4 sm:mt-0">
-              {game.leaderboards.length}{" "}
-              {game.leaderboards.length === 1 ? "record" : "records"}
+              {game.leaderboards.length} {game.leaderboards.length === 1 ? 'record' : 'records'}
             </p>
           </header>
 

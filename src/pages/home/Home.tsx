@@ -1,5 +1,5 @@
-import { ArrowRight, Zap, Lightbulb, CheckCircle } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, Zap, Lightbulb, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
   return (
@@ -12,8 +12,7 @@ const Home = () => {
             Photo Tagging Challenge
           </h1>
           <p className="mt-4 text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Test your visual speed and accuracy. Are you ready to find the
-            hidden targets?
+            Test your visual speed and accuracy. Are you ready to find the hidden targets?
           </p>
         </header>
 
@@ -37,8 +36,8 @@ const Home = () => {
                   Locate the Targets
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300">
-                  A complex image filled with characters (like Waldo, The
-                  Wizard, Wilma, etc.) will be presented. Your goal is to{" "}
+                  A complex image filled with characters (like Waldo, The Wizard, Wilma, etc.) will
+                  be presented. Your goal is to{' '}
                   <strong className="text-indigo-600 dark:text-indigo-400">
                     find and tag them all
                   </strong>
@@ -56,9 +55,8 @@ const Home = () => {
                   Mark the Spot
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300">
-                  <strong>Click on the image</strong> where you believe a
-                  character is hiding. A targeting box will appear ready for
-                  verification.
+                  <strong>Click on the image</strong> where you believe a character is hiding. A
+                  targeting box will appear ready for verification.
                 </p>
               </div>
             </li>
@@ -72,10 +70,9 @@ const Home = () => {
                   Confirm Identity
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300">
-                  Select the correct character from the dropdown list. Correct
-                  tags will place a permanent marker{" "}
-                  <CheckCircle className="inline w-4 h-4 text-green-500 dark:text-green-400" />
-                  .
+                  Select the correct character from the dropdown list. Correct tags will place a
+                  permanent marker{' '}
+                  <CheckCircle className="inline w-4 h-4 text-green-500 dark:text-green-400" />.
                 </p>
               </div>
             </li>

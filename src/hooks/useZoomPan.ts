@@ -1,10 +1,10 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from 'react';
 
 type Offset = { x: number; y: number };
 
 export const useZoomPan = (
   containerRef: React.RefObject<HTMLDivElement | null>,
-  imgRef: React.RefObject<HTMLImageElement | null>,
+  imgRef: React.RefObject<HTMLImageElement | null>
 ) => {
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
@@ -44,7 +44,7 @@ export const useZoomPan = (
       const zoomIn = e.deltaY < 0;
       const newScale = Math.min(
         Math.max(scale + (zoomIn ? SCALE_STEP : -SCALE_STEP), MIN_SCALE),
-        MAX_SCALE,
+        MAX_SCALE
       );
 
       if (newScale === scale) return;
@@ -67,7 +67,7 @@ export const useZoomPan = (
       setOffset(newOffset);
       lastOffset.current = newOffset;
     },
-    [scale, offset],
+    [scale, offset]
   );
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
@@ -75,7 +75,7 @@ export const useZoomPan = (
     e.preventDefault();
     isDragging.current = true;
     dragStart.current = { x: e.clientX, y: e.clientY };
-    containerRef.current?.style.setProperty("cursor", "grabbing");
+    containerRef.current?.style.setProperty('cursor', 'grabbing');
   }, []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
@@ -97,7 +97,7 @@ export const useZoomPan = (
       lastOffset.current = offset;
       isDragging.current = false;
       dragStart.current = null;
-      containerRef.current?.style.setProperty("cursor", "grab");
+      containerRef.current?.style.setProperty('cursor', 'grab');
     }
   }, [offset]);
 
