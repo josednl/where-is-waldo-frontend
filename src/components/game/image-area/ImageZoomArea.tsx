@@ -17,6 +17,7 @@ type Props = {
 const ImageZoomArea = ({ slug, imageUrl, characters, onAllFound }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const longPressTimeout = useRef<number | null>(null);
 
   const {
     scale,
@@ -50,30 +51,67 @@ const ImageZoomArea = ({ slug, imageUrl, characters, onAllFound }: Props) => {
     }
   }, [charactersData, onAllFound]);
 
+  const getImageCoordinates = useCallback((clientX: number, clientY: number) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return null;
+
+    const clickX = clientX - rect.left;
+    const clickY = clientY - rect.top;
+
+    return {
+      clickX,
+      clickY,
+      imageX: (clickX - offset.x) / scale,
+      imageY: (clickY - offset.y) / scale,
+    };
+  }, [offset, scale])
+
   const handleContextMenu = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
-      const container = containerRef.current;
-      if (!container) return;
-
-      const rect = container.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
-      const imageX = (clickX - offset.x) / scale;
-      const imageY = (clickY - offset.y) / scale;
+      const coords = getImageCoordinates(e.clientX, e.clientY);
+      if (!coords) return;
 
       setContextMenu({
         visible: true,
-        x: clickX,
-        y: clickY,
-        imageX,
-        imageY,
+        x: coords.clickX,
+        y: coords.clickY,
+        imageX: coords.imageX,
+        imageY: coords.imageY,
       });
-      console.log("Coordinates relative to the image:", { x: Math.round(imageX), y: Math.round(imageY), });
+
+      if (import.meta.env.NODE_ENV === "development") {
+        console.log("Coordinates relative to the image:", {
+          x: Math.round(coords.imageX),
+          y: Math.round(coords.imageY),
+        });
+      }
     },
-    [offset, scale]
+    [getImageCoordinates]
   );
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    const coords = getImageCoordinates(touch.clientX, touch.clientY);
+    if (!coords) return;
+
+    longPressTimeout.current = window.setTimeout(() => {
+      setContextMenu({
+        visible: true,
+        x: coords.clickX,
+        y: coords.clickY,
+        imageX: coords.imageX,
+        imageY: coords.imageY,
+      });
+    }, 600);
+  }, [getImageCoordinates]);
+
+  const handleTouchEnd = useCallback(() => {
+    if (longPressTimeout.current) {
+      clearTimeout(longPressTimeout.current);
+      longPressTimeout.current = null;
+    }
+  }, []);
 
   const handleSelectCharacter = useCallback(
     async (selectedCharacter: Characters) => {
@@ -90,10 +128,14 @@ const ImageZoomArea = ({ slug, imageUrl, characters, onAllFound }: Props) => {
         const { success, actualCharacter } = res.data;
 
         if (success) {
-          console.log(`Correct! You found ${selectedCharacter.name}`);
+          if (import.meta.env.NODE_ENV === "development") {
+            console.log(`Correct! You found ${selectedCharacter.name}`);
+          }
           markCharacterFound(selectedCharacter.id);
         } else {
-          console.log(`Wrong! That's ${actualCharacter}, not ${selectedCharacter.name}`);
+          if (import.meta.env.NODE_ENV === "development") {
+            console.log(`Wrong! That's ${actualCharacter}, not ${selectedCharacter.name}`);
+          }
         }
       } catch (error) {
         console.error("Error validating character", error);
@@ -101,15 +143,17 @@ const ImageZoomArea = ({ slug, imageUrl, characters, onAllFound }: Props) => {
 
       setContextMenu(null);
     },
-    [contextMenu, findCharacterAt, markCharacterFound]
+    [contextMenu, markCharacterFound, slug]
   );
 
-  const handleClickOutside = () => {
-    if (contextMenu?.visible) setContextMenu(null);
-  };
+  const handleClickOutside = useCallback(() => {
+    if (contextMenu?.visible) {
+      setContextMenu(null);
+    }
+  }, [contextMenu?.visible]);
 
   return (
-    <div className="relative w-full h-full" onClick={handleClickOutside}>
+    <div className="relative w-full h-full" onClick={handleClickOutside} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
       <button
         onClick={centerImage}
         className="absolute top-2 right-2 z-10 px-3 py-2 bg-white border border-gray-300 rounded cursor-pointer shadow hover:bg-gray-100 transition"
