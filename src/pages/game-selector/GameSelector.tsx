@@ -4,7 +4,7 @@ import { GameData } from '@/types/GameData';
 import { useLoaderData, useNavigation } from 'react-router-dom';
 import LoadingSpinner from 'components/common/LoadingSpinner';
 
-const LevelSelect = () => {
+const GameSelector = () => {
   const games = useLoaderData() as GameData[];
   const navigation = useNavigation();
 
@@ -44,4 +44,4 @@ const LevelSelect = () => {
   );
 };
 
-export default LevelSelect;
+export default GameSelector;

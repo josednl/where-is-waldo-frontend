@@ -1,11 +1,14 @@
 {
   "compilerOptions": {
     "target": "ESNext",
+    "outDir": "./dist",
+    "rootDir": "./src",
     "useDefineForClassFields": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
+    "noEmit": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
@@ -14,7 +17,6 @@
     "moduleResolution": "Node",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
@@ -24,7 +26,8 @@
       "routes/*": ["src/routes/*"],
       "assets/*": ["src/assets/*"]
     },
-    "types": ["vite/client"]
+    "types": ["vite/client"],
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

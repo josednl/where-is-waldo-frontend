@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
-import App from '@/App.tsx';
+import App from '@/App';
 import ErrorPage from 'components/error/ErrorPage';
-import Home from 'pages/home/Home.tsx';
+import Home from 'pages/home/Home';
 import GameSelector from 'pages/game-selector/GameSelector';
 import Game from 'pages/game/Game';
 import Leaderboard from 'pages/leaderboards/Leaderboard';
