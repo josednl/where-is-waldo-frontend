@@ -114,10 +114,20 @@ const ImageZoomArea = ({
 
   const handleTouchStart = useCallback(
     (e: React.TouchEvent) => {
+      if (e.touches.length > 1) {
+        // Si hay más de un dedo (pinch para zoom), cancelar
+        if (longPressTimeout.current) {
+          clearTimeout(longPressTimeout.current);
+          longPressTimeout.current = null;
+        }
+        return;
+      }
+
       const touch = e.touches[0];
       const coords = getImageCoordinates(touch.clientX, touch.clientY);
       if (!coords) return;
 
+      // Inicia temporizador de long press
       longPressTimeout.current = window.setTimeout(() => {
         setContextMenu({
           visible: true,
@@ -191,7 +201,13 @@ const ImageZoomArea = ({
       onClick={handleClickOutside}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      onContextMenu={handleContextMenu}
+      onTouchMove={() => {
+        if (longPressTimeout.current) {
+          clearTimeout(longPressTimeout.current);
+          longPressTimeout.current = null;
+        }
+      }}
+      onContextMenu={(e) => e.preventDefault()}
       aria-label="Game image zoom area"
     >
       <ZoomableImage

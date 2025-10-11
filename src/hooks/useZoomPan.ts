@@ -16,9 +16,11 @@ export const useZoomPan = (
   const pinchStartDistance = useRef<number | null>(null);
   const lastScale = useRef<number>(1);
 
-  const MIN_SCALE = 0.3;
+  const MIN_SCALE = 0.1;
   const MAX_SCALE = 3;
   const SCALE_STEP = 0.1;
+  const fitScaleRef = useRef<number>(1);
+  const longPressTimeout = useRef<number | null>(null);
 
   const centerImage = useCallback(() => {
     const container = containerRef.current;
@@ -33,6 +35,7 @@ export const useZoomPan = (
     const scaleX = containerWidth / imageWidth;
     const scaleY = containerHeight / imageHeight;
     const fitScale = Math.min(scaleX, scaleY);
+    fitScaleRef.current = fitScale;
 
     const offsetX = (containerWidth - imageWidth * fitScale) / 2;
     const offsetY = (containerHeight - imageHeight * fitScale) / 2;
@@ -109,11 +112,18 @@ export const useZoomPan = (
     if (e.touches.length === 2) {
       const dist = getDistance(e.touches);
       pinchStartDistance.current = dist;
+      if (longPressTimeout.current) {
+        clearTimeout(longPressTimeout.current);
+        longPressTimeout.current = null;
+      }
     } else if (e.touches.length === 1) {
       dragStart.current = {
         x: e.touches[0].clientX,
         y: e.touches[0].clientY,
       };
+
+      longPressTimeout.current = window.setTimeout(() => {
+    }, 500);
     }
   }, []);
 
@@ -127,9 +137,25 @@ export const useZoomPan = (
 
       const scaleChange = newDist / pinchStartDistance.current;
       let newScale = lastScale.current * scaleChange;
+      newScale = Math.max(fitScaleRef.current, Math.min(MAX_SCALE, newScale));
 
-      newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+      const container = containerRef.current;
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+
+      const centerX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const centerY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+
+      const ratio = newScale / lastScale.current;
+
+      const newOffset = {
+        x: centerX - (centerX - lastOffset.current.x) * ratio,
+        y: centerY - (centerY - lastOffset.current.y) * ratio,
+      };
+
       setScale(newScale);
+      setOffset(newOffset);
     } else if (e.touches.length === 1 && dragStart.current) {
       const dx = e.touches[0].clientX - dragStart.current.x;
       const dy = e.touches[0].clientY - dragStart.current.y;
