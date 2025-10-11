@@ -5,7 +5,6 @@ const Home = () => {
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-10 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
       <section className="max-w-4xl w-full bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-6 sm:p-10 lg:p-12 border border-gray-200 dark:border-gray-800">
-        {/* Hero Header */}
         <header className="text-center mb-12">
           <Zap className="w-12 h-12 text-indigo-600 dark:text-indigo-400 mx-auto mb-4 animate-pulse" />
           <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight">
@@ -16,7 +15,6 @@ const Home = () => {
           </p>
         </header>
 
-        {/* Instructions Section */}
         <section aria-labelledby="how-it-works" className="mb-12">
           <h2
             id="how-it-works"
@@ -79,7 +77,6 @@ const Home = () => {
           </ol>
         </section>
 
-        {/* CTA Button */}
         <footer className="border-t border-gray-200 dark:border-gray-700 pt-8">
           <div className="flex justify-center">
             <Link

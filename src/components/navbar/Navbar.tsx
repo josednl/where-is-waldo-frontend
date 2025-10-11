@@ -35,7 +35,6 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-md transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
-          {/* Logo */}
           <NavLink
             to="/"
             className="text-2xl font-bold text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
@@ -43,7 +42,6 @@ const Navbar = () => {
             Where's Waldo
           </NavLink>
 
-          {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-6">
             <NavLink to="/" className={linkClasses}>
               Home
@@ -64,7 +62,6 @@ const Navbar = () => {
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <div className="md:hidden flex items-center space-x-2">
             <button
               onClick={toggleDarkMode}
@@ -95,7 +92,6 @@ const Navbar = () => {
           </div>
         </nav>
 
-        {/* Mobile Menu */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-300 ${
             isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
