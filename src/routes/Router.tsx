@@ -13,7 +13,6 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
-    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -23,16 +22,19 @@ const router = createBrowserRouter([
         path: 'games',
         element: <GameSelector />,
         loader: gamesLoader,
+        errorElement: <ErrorPage />,
       },
       {
         path: 'game/:slug',
         element: <Game />,
         loader: singleGameLoader,
+        errorElement: <ErrorPage />,
       },
       {
         path: 'leaderboards',
         element: <Leaderboard />,
         loader: leaderboardsLoader,
+        errorElement: <ErrorPage />,
       },
     ],
   },

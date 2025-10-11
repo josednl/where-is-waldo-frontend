@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLoaderData, useNavigate } from 'react-router-dom';
+import { useLoaderData, useNavigate, useNavigation } from 'react-router-dom';
 import StartScreen from 'components/game/start/StartScreen';
 import ImageZoomArea from 'components/game/image-area/ImageZoomArea';
 import GameHUD from 'components/game/sidebar/GameHUD';
@@ -10,6 +10,7 @@ import { useCharacterData } from '@/hooks/useCharacterData';
 import axiosInstance from '@/services/axiosInstance';
 import { toast } from 'react-toastify';
 import { showErrorToast } from '@/utils/showErrorToast';
+import LoadingSpinner from 'components/common/LoadingSpinner';
 
 const Game = () => {
   const game = useLoaderData() as GameData;
@@ -17,6 +18,7 @@ const Game = () => {
   const [time, setTime] = useState(0);
   const [gameWon, setGameWon] = useState(false);
   const navigate = useNavigate();
+  const navigation = useNavigation();
   const timerRef = useRef<number | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +78,10 @@ const Game = () => {
       showErrorToast(error, 'Error saving time');
     }
   };
+
+  if (navigation.state === 'loading') {
+    return <LoadingSpinner message='Loading selected game, please wait...' />;
+  }
 
   if (!started) {
     return <StartScreen onStart={handleStart} title={game.name} />;

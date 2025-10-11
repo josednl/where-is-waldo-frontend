@@ -1,8 +1,14 @@
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useNavigation } from 'react-router-dom';
 import BoardList from 'components/leaderboards/BoardList';
+import LoadingSpinner from 'components/common/LoadingSpinner';
 
 const Leaderboard = () => {
   const leaderboards = useLoaderData();
+  const navigation = useNavigation();
+
+  if (navigation.state === 'loading') {
+    return  <LoadingSpinner message='Loading leaderboards...' />;
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">

@@ -7,7 +7,10 @@ const ErrorPage = () => {
   let message = 'An unexpected error has occurred.';
 
   if (isRouteErrorResponse(error)) {
-    if (error.status === 404) {
+    if (error.status === 400) {
+      title = 'Bad Request';
+      message = 'Invalid game slug.';
+    } else if (error.status === 404) {
       title = 'Page Not Found';
       message = 'The page you are looking for does not exist.';
     } else if (error.status === 500) {

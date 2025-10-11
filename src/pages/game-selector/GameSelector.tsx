@@ -1,10 +1,16 @@
 import { UserCheck } from 'lucide-react';
 import GameCard from 'components/game-card/GameCard';
 import { GameData } from '@/types/GameData';
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useNavigation } from 'react-router-dom';
+import LoadingSpinner from 'components/common/LoadingSpinner';
 
 const LevelSelect = () => {
   const games = useLoaderData() as GameData[];
+  const navigation = useNavigation();
+
+  if (navigation.state === 'loading') {
+    return  <LoadingSpinner message='Loading games...' />;
+  }
 
   return (
     <main className="min-h-[80vh] bg-gray-50 dark:bg-gray-900 transition-colors p-6 sm:p-12 flex items-center justify-center">
